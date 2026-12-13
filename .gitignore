@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.next-static/
+test-results/
+playwright-report/
+*.zip
+.env
+.env.*
+!.env.example
+.DS_Store
