@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Captions, Mic, Sparkles, Square, Volume2 } from 'lucide-react';
+import { Captions, Library, Mic, Pause, Play, Plus, Search, Sparkles, Square, Volume2 } from 'lucide-react';
+import { downloadLibraryItem, libraryKeys, searchLibrary, type LibraryItem } from '@/lib/library';
 import { useEditor } from '@/lib/store';
 import { describeFile } from '@/lib/media';
 import { getAssetBlob, putAsset } from '@/lib/db';
@@ -300,5 +301,117 @@ export function TemplatesPanel() {
       </ul>
       {applied && <p role="status" className="mt-3 text-sm text-text-muted">{applied} applied. Tap any text on the timeline to make it yours.</p>}
     </div>
+  );
+}
+
+const MUSIC_CHIPS = ['afrobeats', 'chill', 'hype', 'corporate', 'happy', 'cinematic'];
+const SOUND_CHIPS = ['whoosh', 'pop', 'applause', 'notification', 'comedy'];
+
+export function LibraryPanel({ onAdded }: { onAdded: OnAdded }) {
+  const [kind, setKind] = useState<'music' | 'sounds'>('music');
+  const [query, setQuery] = useState('');
+  const [items, setItems] = useState<LibraryItem[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [adding, setAdding] = useState('');
+  const [playing, setPlaying] = useState('');
+  const [status, setStatus] = useState('');
+  const [error, setError] = useState('');
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const keys = libraryKeys();
+  const configured = Boolean(keys.freesound || keys.pixabay);
+
+  useEffect(() => () => { audio.current?.pause(); }, []);
+
+  async function search(q: string, k: 'music' | 'sounds' = kind) {
+    const term = q.trim();
+    if (!term) return;
+    setBusy(true); setError(''); setStatus('');
+    try {
+      const { items: found, note } = await searchLibrary(term, k);
+      setItems(found);
+      setStatus(note ?? (found.length ? '' : 'Nothing found. Try another word.'));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Search failed. Check your connection.');
+    } finally { setBusy(false); }
+  }
+
+  function togglePreview(item: LibraryItem) {
+    if (playing === item.id) { audio.current?.pause(); setPlaying(''); return; }
+    audio.current?.pause();
+    const el = new Audio(item.audioUrl);
+    audio.current = el;
+    el.onended = () => setPlaying('');
+    el.play().then(() => setPlaying(item.id)).catch(() => setError('Preview could not play.'));
+  }
+
+  async function add(item: LibraryItem) {
+    setAdding(item.id); setError(''); setStatus('');
+    try {
+      const file = await downloadLibraryItem(item);
+      await saveAndPlace(file, onAdded, useEditor.getState().time);
+      setStatus(`"${item.title}" added at the playhead. ${item.licence}.`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'That track could not be added.');
+    } finally { setAdding(''); }
+  }
+
+  return (
+    <section aria-labelledby="library-heading">
+      <h3 id="library-heading" className="mb-1 flex items-center gap-2 text-base font-semibold">
+        <Library size={18} aria-hidden /> Music &amp; sounds library
+      </h3>
+      <p className="mb-3 text-sm text-text-muted">Free licensed tracks and effects. Preview, then add at the playhead.</p>
+      {!configured ? (
+        <p role="status" className="rounded-md border border-border bg-surface p-3 text-sm text-text-muted">
+          The library keys are not configured yet, so search is switched off. Uploads, voiceover and text to speech still work.
+        </p>
+      ) : (
+        <>
+          <div className="mb-3 flex gap-2" role="tablist" aria-label="Library type">
+            {(['music', 'sounds'] as const).map((k) => (
+              <Button key={k} size="sm" variant={kind === k ? 'primary' : 'secondary'} aria-pressed={kind === k}
+                onClick={() => { setKind(k); setItems([]); }}>
+                {k === 'music' ? 'Music' : 'Sounds'}
+              </Button>
+            ))}
+          </div>
+          <form className="mb-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); search(query); }}>
+            <input className={inputClass} value={query} onChange={(e) => setQuery(e.target.value)}
+              placeholder={kind === 'music' ? 'Search music, e.g. afrobeats' : 'Search sounds, e.g. whoosh'}
+              aria-label="Search the library" />
+            <Button type="submit" variant="primary" loading={busy} aria-label="Search">
+              <Search size={16} aria-hidden /> {busy ? 'Searching…' : 'Search'}
+            </Button>
+          </form>
+          <div className="mb-3 flex flex-wrap gap-2">
+            {(kind === 'music' ? MUSIC_CHIPS : SOUND_CHIPS).map((chip) => (
+              <button key={chip} type="button" onClick={() => { setQuery(chip); search(chip); }}
+                className="min-h-9 rounded-pill border border-border bg-surface px-3 text-sm text-text hover:border-border-input">
+                {chip}
+              </button>
+            ))}
+          </div>
+          <ul className="space-y-2">
+            {items.map((item) => (
+              <li key={item.id} className="rounded-md border border-border bg-surface p-3">
+                <p className="truncate text-sm font-semibold" title={item.title}>{item.title}</p>
+                <p className="text-xs text-text-muted">{formatTime(item.durationMs)} · {item.source} · {item.licence}</p>
+                <div className="mt-2 flex gap-2">
+                  <Button size="sm" onClick={() => togglePreview(item)} aria-label={`${playing === item.id ? 'Pause' : 'Preview'} ${item.title}`}>
+                    {playing === item.id ? <Pause size={14} aria-hidden /> : <Play size={14} aria-hidden />}
+                    {playing === item.id ? 'Pause' : 'Preview'}
+                  </Button>
+                  <Button size="sm" variant="primary" loading={adding === item.id} onClick={() => add(item)}
+                    aria-label={`Add ${item.title} to timeline`}>
+                    <Plus size={14} aria-hidden /> {adding === item.id ? 'Adding…' : 'Add'}
+                  </Button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <Status error={error} status={status} />
+    </section>
   );
 }

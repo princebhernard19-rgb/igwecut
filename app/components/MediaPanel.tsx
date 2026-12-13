@@ -7,7 +7,7 @@ import { deleteAsset, putAsset } from '@/lib/db';
 import type { Asset } from '@/lib/types';
 import { formatTime } from '@/lib/timeline';
 import { Button, IconButton } from './ui';
-import { CaptionsPanel, StickersPanel, TemplatesPanel, VoicePanel } from './FeaturePanels';
+import { CaptionsPanel, LibraryPanel, StickersPanel, TemplatesPanel, VoicePanel } from './FeaturePanels';
 
 export type Tab = 'media' | 'audio' | 'text' | 'stickers' | 'templates';
 
@@ -70,6 +70,7 @@ export function MediaPanel({ tab, onAdded }: { tab: Tab; onAdded: (a: Asset[], f
   return (
     <div className="flex h-full min-h-0 flex-col overflow-auto p-4">
       <h2 className="mb-3 text-lg">{tab === 'audio' ? 'Audio' : 'Media'}</h2>
+      {tab === 'audio' && <div className="mb-6"><LibraryPanel onAdded={onAdded} /></div>}
       {tab === 'audio' && <div className="mb-6"><VoicePanel onAdded={onAdded} /></div>}
       <div
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
