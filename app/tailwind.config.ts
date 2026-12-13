@@ -1,4 +1,4 @@
-// Tailwind mapping for replica design tokens. Components use bg-surface text-muted, never raw hex.
+// Tailwind mapping for the IgweCut design tokens. Components use utilities such as bg-surface and text-muted, never raw hex.
 import type { Config } from 'tailwindcss';
 
 export default {

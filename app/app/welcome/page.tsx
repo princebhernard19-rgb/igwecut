@@ -32,7 +32,7 @@ const faq = [
   ['Which browsers work?', 'Chrome on Android or a computer gives the most reliable editing and export. Other browsers may edit fine but export differently.'],
   ['How fast is export?', 'It plays your video in real time while recording, so a 30 second video takes about 30 seconds. Keep the tab open and in front.'],
   ['Can I use it on my phone?', 'Yes. The editor is built for phones too: preview on top, timeline below, tools in a bottom bar. Chrome on Android is the safest bet for export; on iPhone, Safari export can be limited depending on the iOS version, so test a short export first.'],
-  ['What is missing?', 'Keyframes are not built yet. Background removal works best when a person is clearly in frame, auto captions work best with clear English speech, and the AI tools download their models once — use Wi-Fi on a phone.'],
+  ['What are the current limits?', 'IgweCut is in beta and projects stay in your browser for now; accounts and cloud sync will be integrated upon successful beta testing. Keyframes are on the roadmap. Background removal works best when a person is clearly in frame, auto captions work best with clear English speech, and the AI tools download their models once — use Wi-Fi on a phone.'],
 ];
 
 export default function Welcome() {

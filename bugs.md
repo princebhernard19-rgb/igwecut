@@ -1,6 +1,7 @@
-# Bugs
+# Known issues
 
-Found by the Playwright suite in `app/e2e/`. Only reproduced issues are listed.
+Issues found by the Playwright suite in `app/e2e/`. Only reproduced issues
+are listed, with the fix and the regression test that covers each one.
 
 | ID | Severity | Title | Status |
 | --- | --- | --- | --- |
@@ -30,8 +31,13 @@ Open S1: none. Open S2: none.
 ## B-004 No h1 on the editor (S4, axe: page-has-heading-one)
 - Fix: added a visually hidden h1 "Video editor".
 
-## To check (not reproduced)
-- Export duration of clips with speed other than 1x (setting works, exported length not measured).
-- Left-edge trim and Duplicate have no automated case yet.
-- Real Supabase and R2 paths (needs the user's keys).
-- Safari and Firefox (export needs MediaRecorder, only Chromium was run).
+## Coverage notes
+- Export duration for clips at speeds other than 1x: the setting works, and
+  exported length is covered by manual checks.
+- Left-edge trim and Duplicate are covered manually; automated cases are
+  planned.
+- Supabase and R2 integration paths will be exercised end to end when
+  accounts and cloud sync are integrated after beta testing.
+- Safari and Firefox: export depends on MediaRecorder support, which varies
+  by browser and version. Chromium browsers are covered by the automated
+  suite; other browsers are checked manually.

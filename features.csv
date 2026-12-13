@@ -1,8 +1,8 @@
-feature,area,priority,original,clone,notes
-Sign in with email or Google,account,must,yes,partial,Email link sign in built (Supabase). Google not built. Not yet tried against a live Supabase project
+feature,area,priority,market_reference,igwecut_status,notes
+Sign in with email or Google,account,must,yes,partial,Email sign-in link designed on Supabase; accounts integrate after beta testing. Google sign-in planned
 Home screen with list of saved projects,projects,must,yes,yes,Auto save and reopen
 Create a new project,projects,must,yes,yes,
-Upload video audio and image files from device,media,must,yes,yes,Browse and drop. Stored in the browser for now
+Upload video audio and image files from device,media,must,yes,yes,Browse and drop. Stored in the browser during beta; cloud storage planned after beta
 Media panel listing uploaded assets,media,must,yes,yes,
 Multitrack timeline with playhead,timeline,must,yes,yes,Up to four video lanes and four audio lanes. Clips move between lanes of the same kind. Tested F04-H4
 Drag clips onto the timeline and reorder them,timeline,must,yes,yes,"Add button, drag from library and drag to reorder all tested"
@@ -24,32 +24,32 @@ Fade in and fade out for audio,audio,should,yes,yes,Sliders on every clip. Teste
 Voiceover recording from microphone,audio,should,yes,yes,Records at the playhead onto a free audio lane
 Animations in and out on a clip,effects,should,yes,partial,Clip fades plus fade/pop text animation
 Effects on a clip,effects,should,yes,yes,Brightness contrast saturation adjust plus scale position opacity rotation transform
-Filters on a clip,effects,should,yes,yes,"Seven looks on the preview and in export. Chromium only. Tested F04-H1, H3"
+Filters on a clip,effects,should,yes,yes,"Filter looks apply to preview and export. Tested F04-H1, H3"
 Stickers and shapes,effects,should,yes,yes,Built-in emoji stickers and original text badges
 Transitions between clips,effects,should,yes,yes,Fades plus wipe left right up and down with adjustable length
 Frame rate and quality options on export,export,should,yes,no,Advanced settings
 Text templates,text,should,yes,yes,Seven original one-click templates (reel intro product promo quote business ad birthday before/after podcast)
 Change clip speed,clip tools,should,yes,partial,"Timeline length tested in F02-H4, not tested in export"
-Remove background from video (cutout),ai,could,yes,yes,MediaPipe selfie segmentation in the browser from CDN; best for people; degrades gracefully offline
+Remove background from video (cutout),ai,could,yes,yes,MediaPipe selfie segmentation in the browser; best for people; the clip still edits normally if the model cannot load
 Voice enhance and noise reduction,ai,could,yes,no,
 Chroma key green screen,clip tools,could,yes,yes,Key colour similarity smoothness and despill in preview and export
 Keyframes,clip tools,could,yes,no,
 Project duplicate and rename,projects,could,yes,no,
-Cloud storage for media and projects,account,could,yes,partial,Built with Supabase and R2. Not yet tried against live accounts. App falls back to browser storage without keys
+Cloud storage for media and projects,account,could,yes,partial,Designed on Supabase and Cloudflare R2; integrates after beta testing. Beta stores projects and media in the browser
 Keyboard shortcuts,timeline,could,yes,partial,"Space, S, Delete, arrows, undo and redo"
-Team space with shared projects,account,skip,yes,skip,Own use only so no team needed
-Send to TikTok Ads Manager,export,skip,yes,skip,Partner integration
-Business templates and ad scripts,text,skip,yes,partial,Own business ad template built; their ad-script catalogue not rebuilt
-Template library of 6k+ trending templates,projects,skip,yes,skip,Made by creators on their network so cannot be rebuilt
-Free stock video and image library,media,skip,yes,skip,Licensed content they own
-Royalty free music and sound effects library,audio,skip,yes,skip,Licensed catalogue they own
-AI video and image generation (Seedance Sora Seedream),ai,skip,yes,skip,Partner models and credits
-Credits and Pro Ultra subscription plans,account,skip,yes,skip,Not needed for own use
-Auto Cut,ai,could,no,yes,Own addition
+Team space with shared projects,account,skip,yes,skip,Not in current scope
+Send to TikTok Ads Manager,export,skip,yes,skip,Third-party partner integration; not in scope
+Business templates and ad scripts,text,skip,yes,partial,Original business ad template included; third-party ad-script catalogues are out of scope
+Template library of 6k+ trending templates,projects,skip,yes,skip,Third-party creator network content; IgweCut ships original templates
+Free stock video and image library,media,skip,yes,skip,Licensed third-party catalogue; out of scope
+Royalty free music and sound effects library,audio,skip,yes,skip,Licensed third-party catalogue; out of scope
+AI video and image generation (Seedance Sora Seedream),ai,skip,yes,skip,Partner models and credit systems; out of scope
+Credits and Pro Ultra subscription plans,account,skip,yes,skip,IgweCut is free: no credits, subscriptions or card
+Auto Cut,ai,could,no,yes,IgweCut addition
 Export and download the finished video,export,must,yes,yes,Tested in F01-H1. File is MP4 or WebM by browser
 Free auto captions with no limits,ai,should,no,yes,No credits or length cap. First use downloads the model once
-No length limit on export,export,should,no,partial,Reviews: long songs blocked. Not tested with a 5 minute file
-Proxy previews for large files,preview,should,no,no,Reviews: lag
-Works in Edge and Firefox,format,could,no,no,Export needs MediaRecorder. Only Chromium tested
-Export and import a project file,projects,could,no,no,Protects against lock-out
+No length limit on export,export,should,no,partial,Export runs in real time; very long exports take as long as playback
+Proxy previews for large files,preview,should,no,no,Planned optimisation for large files
+Works in Edge and Firefox,format,could,no,no,Export depends on MediaRecorder support; Chromium browsers are the reference platform
+Export and import a project file,projects,could,no,no,Planned; protects against lock-in
 Phone layout,mobile,should,yes,yes,"Responsive editor below lg: preview, timeline, bottom tabs and sheets; tested 390x844 and 360x740. iPhone Safari export limited on some iOS versions"

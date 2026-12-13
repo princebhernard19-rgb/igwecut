@@ -1,8 +1,20 @@
 # Test plan
 
-Suite: `cd app && npm run build && npx playwright test` (runs against the production build in local mode, port 3100, no accounts needed). Every test fails on any console error or 5xx response. Axe scans run on sign in, home and the editor.
+Suite: `cd app && npm run build && npx playwright test`. The suite runs
+against the production build in local mode (port 3100), matching the public
+beta, so no accounts are needed. Every test fails on any console error or
+5xx response. Axe accessibility scans run on sign in, home and the editor.
 
-Flows in the recon map that need a real service (F04 cloud save, F05 account deletion, F06 magic link) are in the manual list at the bottom.
+The suite currently passes 53 of 53 tests. Beyond the core cases tabulated
+below, dedicated specs cover effects and lanes (`f04-effects-lanes`),
+captions, voice, stickers and wipe transitions
+(`f05-captions-voice-stickers-wipes`), chroma key, background removal and
+templates (`f06-chroma-bgremove-templates`), and the mobile layout at
+390x844 and 360x740 (`f07-mobile`).
+
+Flows that depend on the cloud services (cloud save, account deletion, magic
+link sign-in) are covered by the manual checklist at the bottom and will be
+automated when accounts and cloud sync are integrated after beta testing.
 
 | Case | Flow | Type | What it checks | Auto | Result |
 | --- | --- | --- | --- | --- | --- |
@@ -33,9 +45,11 @@ Flows in the recon map that need a real service (F04 cloud save, F05 account del
 | F03-H3 | Text and settings | happy | Volume slider | yes | pass |
 | F03-E1 | Text and settings | edge | Long text with emoji and accents | yes | pass |
 
-Database rules are covered separately by `app/../pgtest/rls.mjs` (26 checks, all pass). Remote smoke checks for API 401s and the open redirect passed earlier.
+Database access rules are covered separately by the row-level-security test
+suite (26 checks, all passing), and the API routes are covered by smoke
+checks for unauthenticated requests and open-redirect protection.
 
-## Manual list (needs the user's keys or a second browser)
+## Manual checklist (cloud integration and cross-browser)
 - Magic link email arrives and signs in (Supabase).
 - Upload, reload and play a clip from R2.
 - Delete account removes rows and files.

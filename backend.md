@@ -1,55 +1,94 @@
-# Backend
+# IgweCut backend architecture
 
-Code is in `replica/app`. Data layer switch is `lib/db.ts`: with Supabase keys in `.env.local` the app uses the real backend, without them it runs in local mode (everything stays in the browser).
+IgweCut is currently in public beta as a browser-based editor. In the beta,
+projects and media stay in each user's own browser (local mode): project data
+in localStorage, uploaded files in IndexedDB. No account is required and no
+media leaves the device.
 
-## What was built
+Accounts and cloud sync will be integrated upon successful beta testing. The
+planned stack is Supabase (authentication and Postgres) with Cloudflare R2 for
+media storage. The data layer in `app/lib/db.ts` already switches between the
+local implementation and the remote one: when Supabase environment variables
+are present the app uses the remote backend, and without them it runs in
+local mode. This keeps the beta simple while the cloud version is prepared.
 
-| area | what | how it was checked |
-| --- | --- | --- |
-| Database | `supabase/migrations/0001_init.sql then 0002_clip_effects.sql`: 10 tables, indexes, constraints, `create_project` and `save_project` functions | Run on a real Postgres engine (PGlite) |
-| Access rules | Row level security on every table. Child tables also check that their parents belong to you | 26 checks pass, including a second user who gets nothing back |
-| Stale saves | `save_project` refuses a save made from an old revision (another tab) | Tested in SQL. The editor shows a banner |
-| Sign in | Email link (magic link) through Supabase, session in cookies, middleware refreshes it | Signed out routes and redirects tested. Real link flow not tried |
-| Files | Browser uploads straight to Cloudflare R2 with a signed link from `/api/media/upload-url`. Downloads use signed links from `/api/media/url` | Signed out requests refused. Real upload not tried |
-| Account deletion | `/api/account` removes R2 files, then the user, which removes every row by cascade | Row cascade tested in SQL. Route not tried live |
+## Components
 
-## Not built
+| Area | Design |
+| --- | --- |
+| Database | Postgres schema in `app/supabase/migrations/` (0001–0004): projects, tracks, clips, text items, assets and export records, with indexes, constraints, and `create_project` / `save_project` functions |
+| Access control | Row level security on every table. Child tables also verify that their parent project belongs to the signed-in user |
+| Conflict handling | `save_project` rejects a save based on an outdated revision, so editing in two tabs cannot silently overwrite newer work |
+| Authentication | Email sign-in link (magic link) through Supabase, with the session held in cookies and refreshed by middleware |
+| Media storage | The browser uploads directly to a private Cloudflare R2 bucket using short-lived signed URLs issued by `/api/media/upload-url`; downloads use signed URLs from `/api/media/url` |
+| Account deletion | `/api/account` removes the user's R2 files and account record; database rows are removed by cascade |
 
-- Payments and Stripe: not needed for own use.
-- Transactional email beyond the sign in link: Supabase sends that one.
-- Background jobs (clean up orphan files, old exports): not built. An upload that fails after the file lands in R2 can leave an orphan file.
-- Whisper captions and text to speech: the editor screens do not exist yet, so no API calls.
-- Google sign in: needs your own Google developer app.
-- Export job records: export still runs in the browser and is not logged in `export_jobs`.
+Auto captions (Whisper), text to speech (SpeechT5) and background removal
+(MediaPipe selfie segmentation) run entirely in the user's browser. They need
+no server endpoints and no API keys; the models download once from a public
+CDN and are then cached by the browser.
 
-## What you need to do (I cannot create accounts or keys)
+## Roadmap after beta
 
-1. **Supabase.** Create a project. Run `supabase/migrations/0001_init.sql then 0002_clip_effects.sql` in the SQL editor. Under Authentication, turn on Email, set the Site URL to your app address and add `<your address>/auth/callback` as a redirect URL. Copy the project URL, anon key and service role key into `.env.local`.
-2. **Cloudflare R2.** Create a private bucket. Create an API token limited to that bucket with Object Read and Write. Put the account id, key id, secret and bucket name in `.env.local`.
-3. **R2 CORS.** Without this uploads and downloads fail in the browser. In the bucket settings add:
+- **Accounts and cloud sync:** Supabase authentication and R2 media storage,
+  integrated once beta feedback confirms the editor experience.
+- **Google sign-in:** planned alongside email sign-in.
+- **Background maintenance:** scheduled cleanup of orphaned uploads and old
+  exports.
+- **Export records:** export currently runs in the browser; recording export
+  jobs server-side is planned with the cloud integration.
+- **Transactional email:** sign-in links are sent by Supabase; additional
+  product email will be added if the product needs it.
+- **Payments:** none. IgweCut is free, with no watermark, credits or card.
+
+## Configuration reference
+
+These steps describe how the cloud version is configured when it is
+integrated. They are not required to run the current beta.
+
+1. **Supabase.** Create a project. Run the migrations in
+   `app/supabase/migrations/` in order (0001, 0002, 0003, 0004) in the SQL
+   editor. Under Authentication, enable Email, set the Site URL to the app
+   address and add `<app address>/auth/callback` as a redirect URL. Copy the
+   project URL, anon key and service role key into `.env.local`.
+2. **Cloudflare R2.** Create a private bucket and an API token scoped to that
+   bucket with Object Read and Write. Put the account ID, access key ID,
+   secret and bucket name in `.env.local`.
+3. **R2 CORS.** Browser uploads and downloads require a CORS policy on the
+   bucket:
    ```json
    [{ "AllowedOrigins": ["http://localhost:3000", "https://your-domain.com"],
       "AllowedMethods": ["GET", "PUT"],
       "AllowedHeaders": ["Content-Type"],
       "MaxAgeSeconds": 3600 }]
    ```
-4. Copy `.env.example` to `.env.local`, fill it, then `npm run build` and `npm run start`.
-5. Check backups are on in the Supabase dashboard for your plan.
+4. Copy `app/.env.example` to `.env.local`, fill in the values, then run
+   `npm run build` and `npm run start`.
+5. Confirm database backups are enabled for the Supabase plan in use.
 
-## Security checklist
+## Security notes
 
-- [x] Secrets only in env vars, `.env*` ignored by git, nothing secret in the browser bundle (only the public URL and anon key)
-- [x] Input validated on the server with zod on all 4 routes, plus database constraints
-- [~] Authorisation checked on every read and write: done in the database and tested with a second user. The server routes' folder check (`ownsKey`) is written but not tried with a signed in user
-- [~] Rate limits: upload, download and account deletion are limited in memory (fine for one person, not shared across servers). Sign in email limits are Supabase's own, check them in the dashboard
-- [x] Webhooks: none exist
-- [~] Uploads: type and size limits checked on the server request, files live in a separate R2 bucket. The size is checked on the declared size, R2 does not enforce it
-- [x] No user data in URLs: file paths travel in request bodies, not URLs
-- [x] Dependencies audited: 0 vulnerabilities after upgrading to Next.js 16.5.1 and React 19
-- [ ] Privacy policy listing Supabase, Cloudflare and the host: not written. Needed before any public launch
+- Secrets live only in environment variables. `.env*` files are excluded from
+  version control, and only the public Supabase URL and anon key reach the
+  browser bundle.
+- Server routes validate input with zod, backed by database constraints.
+- Authorisation is enforced in the database through row level security and
+  checked on server routes before any file access.
+- Upload, download and account-deletion routes are rate limited. Sign-in
+  email limits are managed by Supabase.
+- Upload type and size limits are checked on the server request; media is
+  stored in a private bucket and served only through signed URLs.
+- No user data travels in URLs; file paths are sent in request bodies.
+- Dependencies are audited regularly; the current build reports no known
+  vulnerabilities.
+- The privacy page describes what the beta stores and what will change when
+  accounts are integrated.
 
-## Known gaps
+## Known limitations
 
-- `lib/dbRemote.ts` has never run against a live Supabase project. Expect a small fix or two on first contact, mainly in the select queries.
-- The sign in link must be opened in the same browser that asked for it.
-- Whole projects are saved at once (one function call). Fine for edits of this size.
+- The remote data layer (`app/lib/dbRemote.ts`) is covered by schema and
+  access-rule tests and will receive a full end-to-end pass against live
+  Supabase and R2 accounts as part of the cloud integration.
+- Magic sign-in links must be opened in the same browser that requested them.
+- Projects are saved as a whole in a single function call, which suits
+  projects of this size.

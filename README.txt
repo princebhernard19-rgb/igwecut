@@ -1,8 +1,28 @@
-IgweCut deploy bundle
-1. Read deploy.md first. It lists every account step in order.
-2. App is in the app folder. Run: cd app, npm install, then npm run build to check it.
-3. Database setup files: app/supabase/migrations/0001_init.sql then 0002_clip_effects.sql then 0003_captions_stickers_transitions.sql, then 0004_chroma_bgremove_adjust_transform.sql
-4. Environment variable names: app/.env.example (fill your own values, never share them)
-5. R2 CORS JSON is in backend.md
-Without Supabase keys the app runs in local mode, where data stays in the browser.
-The editor works on phones (preview, timeline, bottom tool bar and sheets) and on desktop. Chrome on Android exports most reliably; iPhone Safari export can be limited.
+IgweCut
+Edit like Royalty. Made for Creators. Free for everyone.
+
+Live beta: https://igwecut.pages.dev/welcome/
+
+Getting started
+- The application lives in the app folder.
+- Run it locally: cd app, npm install, npm run dev.
+- Build the static public version: cd app, bash scripts/build-static.sh.
+
+Beta behaviour
+- The beta runs in local mode. Projects and media stay in each visitor's
+  browser and no account is required.
+- Accounts and cloud sync (Supabase and Cloudflare R2) will be integrated
+  upon successful beta testing. See deploy.md and backend.md for the plan.
+- Database migrations for the cloud version are in app/supabase/migrations/
+  and run in order: 0001, 0002, 0003, 0004.
+- Environment variable names are listed in app/.env.example. Values are
+  never committed to the repository.
+
+Platform notes
+- The editor works on phones (preview, timeline, bottom tool bar and sheet
+  panels) and on desktop.
+- Chrome on Android exports most reliably. iPhone Safari export can be
+  limited on some iOS versions; the export dialog reports when export is
+  unsupported.
+- Auto captions, text to speech and background removal run in the browser
+  and download their models once on first use.

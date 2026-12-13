@@ -1,4 +1,4 @@
--- Schema for IgweCut, a web video editor (own use).
+-- Schema for IgweCut, a free browser video editor.
 -- Postgres on Supabase. Access rules: row level security on every table.
 -- All times are timestamptz (UTC). Time on the timeline is stored in integer
 -- milliseconds so there are no float rounding errors when trimming and splitting.

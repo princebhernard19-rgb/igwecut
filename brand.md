@@ -1,34 +1,38 @@
-# Brand: IgweCut
+# IgweCut brand
 
-Chosen 13 Dec 2026 by Prince Bernard Igwe ("Lightning Prince"), replacing the
-working name Cutwell. "Igwe" (ee-gweh) carries king/royalty and is his surname,
-"Cut" says exactly what the editor does, and the lightning bolt in the mark is
-his nickname. Tagline: "Edit like Royalty. Made for Creators. Free for everyone."
+IgweCut is created by Prince Bernard Igwe ("Lightning Prince"). "Igwe"
+(ee-gweh) carries king/royalty and is his surname; "Cut" says exactly what
+the editor does; and the lightning bolt in the mark comes from his nickname.
 
-## Name candidates considered
-BoltPrince, PrinceReel, CrownCut, IgweCut (picked), PrinceFrame, CrownReel,
-VoltReel, CrownBolt, EzeReel, CutPrince, KingsReel, ZapReel.
-Avoided: LightningCut and VoltCut (existing video editors), BoltCut (domains
-in use, no identity).
-
-## Checks (screening only, not legal clearance, 13 Dec 2026)
-| check | IgweCut |
-| --- | --- |
-| DNS igwecut.com / igwecut.app / igwecut.pages.dev | no DNS record found on any; the free pages.dev address was claimed for the public build |
-| web search "IgweCut" | no exact-name app in the results |
-| US/EU/CA/WIPO trademark | to run before spending money on the name |
-| App Store and Google Play exact name | to run |
-| handles (X, Instagram, TikTok, GitHub) | to run |
+Tagline: **"Edit like Royalty. Made for Creators. Free for everyone."**
 
 ## Palette
-Near-black background, royal gold accent #f2c94c, hover #ffd766, focus ring
-#ffe08a, dark text on accent.
+
+- Near-black background
+- Royal gold accent `#f2c94c`, hover `#ffd766`, focus ring `#ffe08a`
+- Dark text on the gold accent
 
 ## Logo
-A bold gold "I" split by a lightning bolt, crown points on top, on near black.
-Lives in `app/app/icon.svg` (favicon and in-app mark). Reads at 16px.
-Still to do for a store launch: 1024px app icon, social image 1200x630.
+
+A bold gold "I" split by a lightning bolt, with crown points on top, on near
+black. The mark lives in `app/app/icon.svg` and is used as the favicon and
+in-app logo. It stays legible at 16px.
+
+Planned brand assets: a 1024px app icon and a 1200x630 social preview image.
 
 ## Voice
+
 Plain, not cold. Honest, not preachy. Brief, not curt.
-"No watermark, no credits, no card." / "Edit like Royalty. Made for Creators. Free for everyone."
+
+- "No watermark, no credits, no card."
+- "Edit like Royalty. Made for Creators. Free for everyone."
+
+## Brand protection
+
+The public beta runs at https://igwecut.pages.dev. Before investing in a
+custom domain or app-store listings, the following registrations are planned:
+
+- Trademark search and filing for "IgweCut" in relevant classes and regions
+- App Store and Google Play name reservation
+- Social handles (@igwecut) across X, Instagram, TikTok, YouTube and GitHub
+- Custom domain registration

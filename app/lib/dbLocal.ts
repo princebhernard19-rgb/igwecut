@@ -1,8 +1,9 @@
 /**
- * Fake data layer. Everything lives in the browser: project JSON in localStorage,
- * uploaded files in IndexedDB. The function signatures match what the real backend
- * (Supabase plus R2, see architecture.md) will offer, so screens do not change when
- * replica-backend swaps this file out.
+ * Local data layer used during the public beta. Everything lives in the
+ * browser: project JSON in localStorage, uploaded files in IndexedDB. The
+ * function signatures match the remote backend (Supabase plus Cloudflare R2,
+ * see backend.md), which will be integrated upon successful beta testing, so
+ * screens do not change when cloud sync is switched on.
  */
 import type { Asset, Project, Track } from './types';
 import { uid } from './timeline';

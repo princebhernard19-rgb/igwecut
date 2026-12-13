@@ -15,4 +15,4 @@ trap restore EXIT
 mv app/api .static-excluded/api
 mv app/auth .static-excluded/auth
 mv middleware.ts .static-excluded/middleware.ts
-CUTWELL_STATIC_EXPORT=1 NEXT_DIST_DIR=.next-static npx next build
+IGWECUT_STATIC_EXPORT=1 NEXT_DIST_DIR=.next-static npx next build

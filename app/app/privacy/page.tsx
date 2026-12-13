@@ -8,22 +8,16 @@ export default function Privacy() {
     <main className="mx-auto max-w-2xl px-4 py-12 text-text">
       <Link href="/welcome" className="text-sm text-text-muted underline">Back</Link>
       <h1 className="mb-4 mt-4 text-3xl font-bold">Privacy</h1>
-      <p className="mb-6 text-text-muted">IgweCut is a small personal project, run by one person. Last updated 13 December 2026.</p>
+      <p className="mb-6 text-text-muted">IgweCut is created by Prince Bernard Igwe. Last updated 13 December 2026.</p>
 
-      <h2 className="mb-2 mt-6 text-xl font-semibold">What we store</h2>
-      <ul className="list-disc space-y-1 pl-5 text-text-muted">
-        <li>Your email address, to sign you in with a link.</li>
-        <li>Your projects: names, timelines, text, and settings.</li>
-        <li>The videos, pictures and audio you upload.</li>
-      </ul>
+      <h2 className="mb-2 mt-6 text-xl font-semibold">During the beta</h2>
+      <p className="text-text-muted">IgweCut is in public beta and runs in local mode. Your projects and the videos, pictures and audio you add stay in your own browser on your device. They are not uploaded to IgweCut, and no account is required.</p>
 
-      <h2 className="mb-2 mt-6 text-xl font-semibold">Who handles it</h2>
-      <ul className="list-disc space-y-1 pl-5 text-text-muted">
-        <li>Supabase: sign in, and the database that holds your email and projects.</li>
-        <li>Cloudflare R2: storage for your uploaded media files.</li>
-        <li>The web host that serves this site, which keeps ordinary server logs.</li>
-        <li>Public model CDNs (Hugging Face, jsDelivr): the auto captions, text to speech and background removal models download from there on first use. Your media itself is processed in your browser and is not sent to them.</li>
-      </ul>
+      <h2 className="mb-2 mt-6 text-xl font-semibold">AI features</h2>
+      <p className="text-text-muted">Auto captions, text to speech and background removal run in your browser. Their models download once from public model CDNs (Hugging Face and jsDelivr) and are then cached. Your media is processed on your device and is not sent to those services.</p>
+
+      <h2 className="mb-2 mt-6 text-xl font-semibold">When accounts arrive</h2>
+      <p className="text-text-muted">Accounts and cloud sync will be integrated upon successful beta testing. At that point, sign-in and project data will be handled by Supabase and uploaded media will be stored in Cloudflare R2, so projects can follow you across devices. This page will be updated before that change takes effect.</p>
 
       <h2 className="mb-2 mt-6 text-xl font-semibold">What we do not do</h2>
       <ul className="list-disc space-y-1 pl-5 text-text-muted">
@@ -33,7 +27,7 @@ export default function Privacy() {
       </ul>
 
       <h2 className="mb-2 mt-6 text-xl font-semibold">Deleting your data</h2>
-      <p className="text-text-muted">On the home screen, choose Delete my account. It removes your projects, your files and your sign in record. This cannot be undone.</p>
+      <p className="text-text-muted">During the beta, deleting a project in IgweCut or clearing your browser site data removes it from your device. When accounts are integrated, account deletion will remove your projects, files and sign-in record.</p>
 
       <h2 className="mb-2 mt-6 text-xl font-semibold">Using it</h2>
       <p className="text-text-muted">IgweCut is offered as it is, with no promise that it will always be available. Only upload things you have the right to use. Keep your own copy of anything important.</p>
